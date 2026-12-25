@@ -9,7 +9,7 @@ using UnityEngine.InputSystem.Controls;
 // Cheat menu for Build and Fight. F1 opens it. F4 fly, F5 teleport to crosshair. All rebindable in the Keys tab.
 // Everything here only works in a Bots Only match (you, plus anyone you invited to your party),
 // and nothing that hurts or aims ever targets a real player.
-[BepInPlugin("local.buildandfight.cheatmenu", "Cheat Menu", "7.0.0")]
+[BepInPlugin("local.buildandfight.cheatmenu", "Cheat Menu", "7.1.0")]
 public partial class CheatMenu : BaseUnityPlugin
 {
     static bool open;
@@ -105,6 +105,7 @@ public partial class CheatMenu : BaseUnityPlugin
         new Harmony("local.buildandfight.cheatmenu.net").PatchAll(typeof(NetPatches));
         new Harmony("local.buildandfight.cheatmenu.match").PatchAll(typeof(MatchPatches));
         Logger.LogInfo("Cheat Menu loaded. Press F1.");
+        StartCoroutine(CheckForUpdate());
 #if PREVIEW
         open = true;
 #endif
@@ -382,6 +383,7 @@ public partial class CheatMenu : BaseUnityPlugin
             if (aimbot)
                 GUI.Label(new Rect(20, Screen.height - 30, 400, 24), aimAlways ? "Aimbot: on" : "Aimbot: hold " + Short(aimKey.Key.Value) + " / " + Short(aimKey.Pad.Value));
         }
+        DrawUpdate();
         if (!open) return;
         if (Event.current.type == EventType.Layout) Build();
         DrawMenu();

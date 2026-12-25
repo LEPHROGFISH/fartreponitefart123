@@ -10,4 +10,5 @@
 <Reference Include="Unity.InputSystem"><HintPath>../Game/Build and Fight_Data/Managed/Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
 <Reference Include="PhotonRealtime"><HintPath>../Game/Build and Fight_Data/Managed/PhotonRealtime.dll</HintPath><Private>false</Private></Reference>
 <Reference Include="Photon3Unity3D"><HintPath>../Game/Build and Fight_Data/Managed/Photon3Unity3D.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>../Game/Build and Fight_Data/Managed/UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
 </ItemGroup></Project>

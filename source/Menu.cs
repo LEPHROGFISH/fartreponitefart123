@@ -476,6 +476,7 @@ public partial class CheatMenu
         DrawHeader();
         DrawCards(new Rect(84, 68, Width - 98, Height - 98));
         Label(new Rect(88, Height - 27, Width - 110, 18),
+            newVersion != null && InMatch ? UpdateText :
             tab == 6 && search == "" ? "Pick a key, then press the new one. Esc cancels, Backspace clears."
                                      : "F1 close    D-pad or arrows move    A / Enter select    LB RB or PgUp PgDn change page", small, 0.45f);
 
