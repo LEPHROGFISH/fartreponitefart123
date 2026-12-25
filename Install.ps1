@@ -36,5 +36,5 @@ if ($Remove) {
     Get-ChildItem -LiteralPath $files -Force | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $Game -Recurse -Force }
     Get-ChildItem -LiteralPath $Game -Recurse -File | Unblock-File
     Write-Host "Installed to $Game"
-    Write-Host 'Start the game, pick Bots Only, and press F1.'
+    Write-Host 'Start the game, and press F1.'
 }

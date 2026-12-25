@@ -16,13 +16,13 @@ public partial class CheatMenu
 
     static int keepAlive, botGun;                       // botGun: 0 random, 1-5 rarity
     static float botHealth = 100f, botShield, botDamage = 1f, gravity = 1f;
-    static bool botLoot, keepClear;
+    static bool botLoot = true, keepClear;
     static DayNightCycle sky;
     static readonly Dictionary<PlayerMotor, float> baseGravity = new Dictionary<PlayerMotor, float>();
     static readonly AccessTools.FieldRef<PlayerMotor, float> Gravity = AccessTools.FieldRefAccess<PlayerMotor, float>("gravity");
 
     static bool InParty => Online.On && Online.Others > 0;
-    static bool Hosting => Sandbox && Online.Leads && OnIsland;
+    static bool Hosting => Allowed && Online.Leads && OnIsland;
 
     static void SandboxUpdate()
     {
@@ -41,7 +41,7 @@ public partial class CheatMenu
         if (me && me.Motor)
         {
             if (!baseGravity.ContainsKey(me.Motor)) baseGravity[me.Motor] = Gravity(me.Motor);
-            Gravity(me.Motor) = baseGravity[me.Motor] * (Sandbox ? gravity : 1f);
+            Gravity(me.Motor) = baseGravity[me.Motor] * (Allowed ? gravity : 1f);
         }
 
         if (!Hosting || jobs.Count > 0) return;
@@ -158,7 +158,7 @@ public partial class CheatMenu
             Check("No auto bots or storm", () => sandbox.Value, () => sandbox.Value = !sandbox.Value);
             if (!Showing) return;
         }
-        if (!Showing || !sandbox.Value) return;
+        if (!Showing) return;
 
         if (part == 0)
         {
@@ -215,7 +215,7 @@ public partial class CheatMenu
         [HarmonyPrefix, HarmonyPatch(typeof(PlayerGuns), nameof(PlayerGuns.DropAll))]
         static bool NoBotLoot(PlayerGuns __instance)
         {
-            if (!Sandbox || botLoot || !__instance.Motor) return true;
+            if (!Allowed || botLoot || !__instance.Motor) return true;
             var who = __instance.Motor.GetComponent<Fighter>();
             return !who || who.Real;
         }

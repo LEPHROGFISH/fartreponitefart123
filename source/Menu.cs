@@ -351,6 +351,9 @@ public partial class CheatMenu
         esp = lines = chestEsp = fly = noclip = noFall = false;
         god = ammo = builds = items = freeze = false;
         speed = jump = 1f;
+        gravity = botDamage = stormSpeed = stormDamage = 1f;
+        stormPaused = keepClear = false;
+        keepAlive = 0;
     }
 
     // ---------------------------------------------------------------- drawing
@@ -565,7 +568,7 @@ public partial class CheatMenu
         if (rows.Count == 0)
             Label(new Rect(8, 8, view.width - 16, 60),
                 search != "" ? "Nothing matches." :
-                !Allowed ? "Cheats work in Bots Only matches. Pick Bots Only in the lobby and start a match." :
+                !Allowed ? "Cheats work when everyone in the lobby is in your party, or in Bots Only." :
                 "Nothing here until you spawn in.", text, 0.8f);
 
         for (int i = 0; i < rows.Count;)

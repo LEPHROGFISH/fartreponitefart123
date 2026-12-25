@@ -9,7 +9,7 @@ using UnityEngine.InputSystem.Controls;
 // Cheat menu for Build and Fight. F1 opens it. F4 fly, F5 teleport to crosshair. All rebindable in the Keys tab.
 // Everything here only works in a Bots Only match (you, plus anyone you invited to your party),
 // and nothing that hurts or aims ever targets a real player.
-[BepInPlugin("local.buildandfight.cheatmenu", "Cheat Menu", "7.1.0")]
+[BepInPlugin("local.buildandfight.cheatmenu", "Cheat Menu", "7.2.0")]
 public partial class CheatMenu : BaseUnityPlugin
 {
     static bool open;
@@ -67,7 +67,6 @@ public partial class CheatMenu : BaseUnityPlugin
     static readonly AccessTools.FieldRef<PlayerGuns, int[]> Traps = AccessTools.FieldRefAccess<PlayerGuns, int[]>("traps");
     static readonly AccessTools.FieldRef<PlayerMotor, float> Jump = AccessTools.FieldRefAccess<PlayerMotor, float>("jumpHeight");
 
-    public static bool Allowed => Match.Now && Mode(Match.Now) == MatchMode.BotsOnly;
 
     static bool Enemy(Fighter f) =>
         f && f != Fighter.Me && !f.Out && !f.Away && !Teams.Mates(f, Fighter.Me);
@@ -76,7 +75,7 @@ public partial class CheatMenu : BaseUnityPlugin
 
     static bool Sandbox => sandbox.Value && Allowed;
 
-    static bool AnyOn => sandbox.Value || aimbot || oneShot || rapid || noRecoil || esp || chestEsp || fly || noFall
+    static bool AnyOn => sandbox.Value || gravity != 1f || botDamage != 1f || stormSpeed != 1f || stormDamage != 1f || stormPaused || aimbot || oneShot || rapid || noRecoil || esp || chestEsp || fly || noFall
         || speed > 1f || jump > 1f || god || ammo || builds || items || freeze;
 
     static void Used() => cheatedMatch = Match.Now;
@@ -117,6 +116,7 @@ public partial class CheatMenu : BaseUnityPlugin
         if (Time.unscaledTime > previewAt) { previewAt = Time.unscaledTime + 6f; if (previewAt > 12f) Turn(1); }
 #endif
         Hotkeys();
+        SyncAutoBots();
         if (!Allowed) return;
         Track();
         SandboxUpdate();
@@ -473,8 +473,8 @@ public partial class CheatMenu : BaseUnityPlugin
         static bool Hurt(Fighter __instance, ref float amount, Fighter by, How how, bool told)
         {
             if (!Allowed) return true;
-            if (Sandbox && !told && by && !by.Real && __instance.Real) amount *= botDamage;
-            if (Sandbox && how == How.Storm) amount *= stormDamage;
+            if (!told && by && !by.Real && __instance.Real) amount *= botDamage;
+            if (how == How.Storm) amount *= stormDamage;
             if (__instance == Fighter.Me)
                 return !(god || (how == How.Fall && (noFall || Time.time < fallSafeUntil)));
             if (oneShot && by && by == Fighter.Me && !__instance.Real) amount = 10000f;
@@ -546,7 +546,11 @@ public partial class CheatMenu : BaseUnityPlugin
 
         // Sandbox mode: start empty, keep the storm away, and never declare a winner.
         [HarmonyPostfix, HarmonyPatch(typeof(Match), "OnEnable")]
-        static void NoAutoBots(ref Vector2Int ___bots) { if (Sandbox) ___bots = Vector2Int.zero; }
+        static void NoAutoBots(Match __instance, ref Vector2Int ___bots)
+        {
+            usualBots[__instance] = ___bots;
+            if (Sandbox) ___bots = Vector2Int.zero;
+        }
 
         [HarmonyPrefix, HarmonyPatch(typeof(Match), "Settle")]
         static void NoWinner(ref int ___started) { if (Sandbox) ___started = 0; }

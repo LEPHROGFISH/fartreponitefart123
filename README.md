@@ -1,6 +1,6 @@
 # Build and Fight cheat menu
 
-For Bots Only matches in Build and Fight 0.1.6.
+For Build and Fight 0.1.6. Works in Bots Only, and in any other lobby while everyone in it is in your party.
 
 **Install or update:** download `Install.bat`, close the game and double-click it. Run it again any time to get the newest version.
 

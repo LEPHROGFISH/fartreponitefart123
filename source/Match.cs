@@ -87,6 +87,7 @@ public partial class CheatMenu
 
     static void StormClear()
     {
+        Used();
         stormOn = stormPaused = false;
         var storm = Storm.Now;
         if (!storm) return;
@@ -100,7 +101,7 @@ public partial class CheatMenu
     {
         var storm = Storm.Now;
         card = "Storm";
-        Check("Storm on", () => stormOn, () => { if (stormOn) StormClear(); else { stormOn = true; StormStart(); } });
+        Check("Storm on", () => storm && storm.At != Storm.Stage.Calm, () => { if (storm && storm.At != Storm.Stage.Calm) StormClear(); else StormStart(); });
         Check("Pause", () => stormPaused, () => stormPaused = !stormPaused);
         Slider("Speed x", stormSpeed, 0.25f, 8f, v => stormSpeed = v);
         Slider("Damage x", stormDamage, 0f, 8f, v => stormDamage = v);
@@ -127,7 +128,7 @@ public partial class CheatMenu
         [HarmonyPrefix, HarmonyPatch(typeof(Storm), "Update")]
         static bool Pace(Storm __instance)
         {
-            if (!Sandbox || __instance.At == Storm.Stage.Calm) return true;
+            if (!Allowed || __instance.At == Storm.Stage.Calm) return true;
             if (stormPaused) return false;
             if (stormSpeed != 1f && __instance.At != Storm.Stage.Closed)
                 Traverse.Create(__instance).Property("Left").SetValue(__instance.Left - Time.deltaTime * (stormSpeed - 1f));
@@ -138,7 +139,7 @@ public partial class CheatMenu
         [HarmonyPrefix, HarmonyPatch(typeof(Storm), nameof(Storm.Step))]
         static void Follow(Storm __instance, int stage)
         {
-            if (!Sandbox || Online.Leads) return;
+            if (!Allowed || Online.Leads) return;
             if (stage > 0 && __instance.At == Storm.Stage.Calm)
             {
                 allowStorm = true;
@@ -146,7 +147,8 @@ public partial class CheatMenu
                 allowStorm = false;
                 stormOn = true;
             }
-            else if (stage == 0 && __instance.At != Storm.Stage.Calm) StormClear();
+            // Forming is left alone: a normal storm can start here a moment before the host says so.
+            else if (stage == 0 && __instance.At > Storm.Stage.Forming) StormClear();
         }
     }
 }
