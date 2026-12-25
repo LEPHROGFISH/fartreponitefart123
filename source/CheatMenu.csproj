@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>netstandard2.1</TargetFramework></PropertyGroup><ItemGroup>
+<Reference Include="BepInEx"><HintPath>lib/BepInEx.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="0Harmony"><HintPath>lib/0Harmony.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="Assembly-CSharp"><HintPath>../Game/Build and Fight_Data/Managed/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine"><HintPath>../Game/Build and Fight_Data/Managed/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine.CoreModule"><HintPath>../Game/Build and Fight_Data/Managed/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine.IMGUIModule"><HintPath>../Game/Build and Fight_Data/Managed/UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine.PhysicsModule"><HintPath>../Game/Build and Fight_Data/Managed/UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="UnityEngine.TextRenderingModule"><HintPath>../Game/Build and Fight_Data/Managed/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="Unity.InputSystem"><HintPath>../Game/Build and Fight_Data/Managed/Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="PhotonRealtime"><HintPath>../Game/Build and Fight_Data/Managed/PhotonRealtime.dll</HintPath><Private>false</Private></Reference>
+<Reference Include="Photon3Unity3D"><HintPath>../Game/Build and Fight_Data/Managed/Photon3Unity3D.dll</HintPath><Private>false</Private></Reference>
+</ItemGroup></Project>
