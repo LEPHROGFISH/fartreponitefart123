@@ -38,9 +38,9 @@ public partial class CheatMenu
         new Page { Icon = "move", Name = "Move", Subs = new[] { "Movement", "Teleport", "Match start" } },
         new Page { Icon = "user", Name = "Player", Subs = new[] { "Survival" } },
         new Page { Icon = "box", Name = "Spawn", Subs = new[] { "Guns", "Items" } },
-        new Page { Icon = "cube", Name = "Sandbox", Subs = new[] { "Setup", "Bots", "Storm" } },
+        new Page { Icon = "cube", Name = "Sandbox", Subs = new[] { "Setup", "Bots", "Storm", "Respawn" } },
         new Page { Icon = "gear", Name = "Keys", Subs = new[] { "Binds" } },
-        new Page { Icon = "palette", Name = "Theme", Subs = new[] { "Style", "Colour" } },
+        new Page { Icon = "palette", Name = "Theme", Subs = new[] { "Style", "Colour", "Updates" } },
     };
 
     const float Width = 920, Height = 560;
@@ -236,7 +236,7 @@ public partial class CheatMenu
                 break;
 
             case "Theme":
-                if (part == 0) FillStyle(); else FillColour();
+                if (part == 0) FillStyle(); else if (part == 1) FillColour(); else FillUpdates();
                 break;
         }
     }
@@ -479,7 +479,6 @@ public partial class CheatMenu
         DrawHeader();
         DrawCards(new Rect(84, 68, Width - 98, Height - 98));
         Label(new Rect(88, Height - 27, Width - 110, 18),
-            newVersion != null && InMatch ? UpdateText :
             tab == 6 && search == "" ? "Pick a key, then press the new one. Esc cancels, Backspace clears."
                                      : "F1 close    D-pad or arrows move    A / Enter select    LB RB or PgUp PgDn change page", small, 0.45f);
 

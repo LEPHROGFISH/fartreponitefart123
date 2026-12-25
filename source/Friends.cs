@@ -23,7 +23,7 @@ public partial class CheatMenu
         }
     }
 
-    static readonly Dictionary<Match, Vector2Int> usualBots = new Dictionary<Match, Vector2Int>();
+    static Dictionary<Match, Vector2Int> usualBots = new Dictionary<Match, Vector2Int>();
 
     // A stranger arriving in the lobby gets the usual bots back.
     static void SyncAutoBots()

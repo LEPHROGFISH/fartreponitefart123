@@ -7,9 +7,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
 // Cheat menu for Build and Fight. F1 opens it. F4 fly, F5 teleport to crosshair. All rebindable in the Keys tab.
-// Everything here only works in a Bots Only match (you, plus anyone you invited to your party),
+// Everything here only works in Bots Only, or while everyone else in the lobby is in your party,
 // and nothing that hurts or aims ever targets a real player.
-[BepInPlugin("local.buildandfight.cheatmenu", "Cheat Menu", "7.2.0")]
+[BepInPlugin("local.buildandfight.cheatmenu", "Cheat Menu", "7.3.0")]
 public partial class CheatMenu : BaseUnityPlugin
 {
     static bool open;
@@ -100,14 +100,14 @@ public partial class CheatMenu : BaseUnityPlugin
         godKey = Add("Toggle god mode", "", "");
         noclipKey = Add("Toggle noclip", "", "");
         killKey = Add("Kill all bots", "", "");
-        new Harmony("local.buildandfight.cheatmenu").PatchAll(typeof(Patches));
-        new Harmony("local.buildandfight.cheatmenu.net").PatchAll(typeof(NetPatches));
-        new Harmony("local.buildandfight.cheatmenu.match").PatchAll(typeof(MatchPatches));
+        LoadRespawn();
+        LoadUpdates();
+        Patch();
         Logger.LogInfo("Cheat Menu loaded. Press F1.");
-        StartCoroutine(CheckForUpdate());
 #if PREVIEW
         open = true;
 #endif
+        ready = true;
     }
 
     void Update()
@@ -115,6 +115,8 @@ public partial class CheatMenu : BaseUnityPlugin
 #if PREVIEW
         if (Time.unscaledTime > previewAt) { previewAt = Time.unscaledTime + 6f; if (previewAt > 12f) Turn(1); }
 #endif
+        UpdateTick();
+        if (!enabled) return;      // a new version has just taken over
         Hotkeys();
         SyncAutoBots();
         if (!Allowed) return;
@@ -389,7 +391,10 @@ public partial class CheatMenu : BaseUnityPlugin
         DrawMenu();
     }
 
-    static bool OnIsland => Match.Now && Match.Now.At == Match.Stage.Island && Fighter.Me && !Fighter.Me.Motor.Flown;
+    // The match counts as in flight until the bus is gone, even for someone who has already landed.
+    static bool Playing => Match.Live && Match.Now.At != Match.Stage.Over;
+
+    static bool OnIsland => Playing && Fighter.Me && !Fighter.Me.Motor.Flown;
 
     static Vector3 Spot(Vector3 near) =>
         (Vector3)AccessTools.Method(typeof(Match), "Spot").Invoke(null, new object[] { near });
@@ -476,7 +481,7 @@ public partial class CheatMenu : BaseUnityPlugin
             if (!told && by && !by.Real && __instance.Real) amount *= botDamage;
             if (how == How.Storm) amount *= stormDamage;
             if (__instance == Fighter.Me)
-                return !(god || (how == How.Fall && (noFall || Time.time < fallSafeUntil)));
+                return !(god || Time.time < respawnSafeUntil || (how == How.Fall && (noFall || Time.time < fallSafeUntil)));
             if (oneShot && by && by == Fighter.Me && !__instance.Real) amount = 10000f;
             return true;
         }

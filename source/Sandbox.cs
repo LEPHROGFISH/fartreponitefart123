@@ -151,6 +151,7 @@ public partial class CheatMenu
 
     void FillSandbox(int part)
     {
+        if (part == 3) { FillRespawn(); return; }
         // Can be switched on in the lobby, before the match starts.
         if (part == 0)
         {

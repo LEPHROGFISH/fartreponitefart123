@@ -2,9 +2,9 @@
 
 For Build and Fight 0.1.6. Works in Bots Only, and in any other lobby while everyone in it is in your party.
 
-**Install or update:** download `Install.bat`, close the game and double-click it. Run it again any time to get the newest version.
+**Install:** download `Install.bat`, close the game and double-click it.
 
-The game shows a message in its menus when a newer version is available.
+**Updates:** from 7.3.0 the menu updates itself from this repo, even during a match. To choose when, press F1 and open Theme > Updates. Running `Install.bat` again also gets the newest version.
 
 Then start the game, pick Bots Only and press F1.
 

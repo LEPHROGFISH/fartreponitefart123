@@ -55,17 +55,11 @@ public partial class CheatMenu
         Used();
         if (air.Now == AirTravel.Stage.Riding) AccessTools.Method(typeof(AirTravel), "Leave").Invoke(air, null);
 
-        for (int i = 0; i < 40; i++)
-        {
-            var spot = UnityEngine.Random.insideUnitCircle * 160f;
-            if (!PlayerGuns.First(new Vector3(spot.x, 400f, spot.y - 20f), Vector3.down, 450f, me.transform, out var hit)) continue;
-            if (hit.point.y < 1f) continue;      // the sea
-            me.transform.position = hit.point + Vector3.up * 0.15f;
-            Physics.SyncTransforms();
-            AccessTools.Method(typeof(AirTravel), "Land").Invoke(air, null);
-            fallSafeUntil = Time.time + 8f;
-            return;
-        }
+        if (!RandomGround(me, out var ground)) return;
+        me.transform.position = ground;
+        Physics.SyncTransforms();
+        AccessTools.Method(typeof(AirTravel), "Land").Invoke(air, null);
+        fallSafeUntil = Time.time + 8f;
     }
 
     // ---------------------------------------------------------------- storm
@@ -73,7 +67,7 @@ public partial class CheatMenu
     static void StormStart()
     {
         var storm = Storm.Now;
-        if (!storm || !Match.Now || Match.Now.At != Match.Stage.Island) return;
+        if (!storm || !Playing) return;
         stormOn = true;
         storm.Begin();
     }
